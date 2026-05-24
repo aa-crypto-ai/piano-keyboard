@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Keyboard Piano</title>
+  <link rel="stylesheet" href="styles.css?v=20260525" />
+</head>
+<body>
+  <header>
+    <h1>Keyboard Piano</h1>
+    <div class="controls">
+      <div class="control-group">
+        <label>Transpose (numpad + / -)</label>
+        <button id="octave-down" type="button" aria-label="Octave down">−</button>
+        <span id="octave-label">C3 / C4</span>
+        <button id="octave-up" type="button" aria-label="Octave up">+</button>
+      </div>
+      <div class="control-group">
+        <label for="volume">Volume</label>
+        <input id="volume" type="range" min="-40" max="6" step="1" value="-6" />
+      </div>
+      <div class="control-group">
+        <span id="sustain-indicator" class="sustain-off">Sustain (Space)</span>
+      </div>
+      <div class="control-group">
+        <span id="status">Offline mode. Loading 88 local samples…</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="keyboard-panel" aria-label="Keyboard layout">
+      <div id="keyboard" class="keyboard"></div>
+    </section>
+
+    <section class="hint">
+      <p>Press a mapped key or click a piano key. Hold <kbd>Space</kbd> to sustain. Use numpad <kbd>-</kbd> and numpad <kbd>+</kbd> to change octave. Runs fully offline.</p>
+    </section>
+
+    <p class="credit">Soundfont credit: MusyngKite acoustic grand piano samples.</p>
+  </main>
+
+  <script defer src="keymap.js?v=20260525"></script>
+  <script defer src="piano.js?v=20260525"></script>
+</body>
+</html>

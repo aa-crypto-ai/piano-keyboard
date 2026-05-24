@@ -1,0 +1,228 @@
+:root {
+  --white-width: 56px;
+  --white-height: 200px;
+  --black-width: 36px;
+  --black-height: 125px;
+  --key-radius: 4px;
+  --bg: #1e1e22;
+  --panel: #2a2a30;
+  --text: #e9e9ee;
+  --muted: #a8a8b3;
+  --accent: #ffb454;
+  --white-key: #fafafa;
+  --white-key-pressed: #ffd98a;
+  --black-key: #222;
+  --black-key-pressed: #d98a1a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  padding: 14px 20px 10px;
+  border-bottom: 1px solid #33333a;
+  background: var(--panel);
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.control-group label {
+  color: var(--muted);
+}
+
+.control-group button {
+  background: #3a3a44;
+  color: var(--text);
+  border: 1px solid #4a4a55;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.control-group button:hover { background: #45454f; }
+.control-group button:active { background: #555560; }
+
+#octave-label {
+  color: var(--text);
+  min-width: 78px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#volume { width: 140px; }
+
+#sustain-indicator {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #4a4a55;
+  font-size: 12px;
+}
+
+#sustain-indicator.sustain-on {
+  background: var(--accent);
+  color: #1e1e22;
+  border-color: var(--accent);
+}
+
+#status { font-style: italic; }
+
+main {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.keyboard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.row-tag {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.keyboard {
+  position: relative;
+  height: var(--white-height);
+  user-select: none;
+  touch-action: none;
+}
+
+.key {
+  position: absolute;
+  border: 1px solid #888;
+  border-radius: 0 0 var(--key-radius) var(--key-radius);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 8px;
+  font-size: 12px;
+  transition: background-color 0.05s linear;
+}
+
+.key.white {
+  width: var(--white-width);
+  height: var(--white-height);
+  background: var(--white-key);
+  color: #333;
+  z-index: 1;
+}
+
+.key.white.pressed {
+  background: var(--white-key-pressed);
+}
+
+.key.black {
+  width: var(--black-width);
+  height: var(--black-height);
+  background: var(--black-key);
+  color: #eee;
+  border-color: #000;
+  z-index: 2;
+}
+
+.key.black.pressed {
+  background: var(--black-key-pressed);
+  color: #1e1e22;
+}
+
+.key .label {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.key .trigger-labels {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.key .trigger-labels.dual {
+  gap: 0;
+}
+
+.key .trigger-labels.dual .label {
+  font-size: 11px;
+  line-height: 1.05;
+}
+
+.key .note-name {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.hint kbd {
+  background: #3a3a44;
+  border: 1px solid #4a4a55;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.credit {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --white-width: 42px;
+    --white-height: 160px;
+    --black-width: 26px;
+    --black-height: 100px;
+  }
+
+  .key .label {
+    font-size: 11px;
+  }
+
+  .key .trigger-labels.dual .label {
+    font-size: 9px;
+  }
+}
